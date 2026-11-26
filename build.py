@@ -45,7 +45,7 @@ def page(title, body, desc, depth=0, active=''):
 <div><b style="font-family:Fraunces,Georgia,serif;font-size:20px;letter-spacing:.06em">BVBAGRI FOOD FAMILY</b><p style="margin-top:8px">One family. Many brands. Same promise.<br>Real food. Real people. Real value. Every time.</p></div>
 <div><b>Company</b><br><a href="{up}index.html#brands">Our brands</a><br><a href="{up}index.html#seven24">724 delivery</a><br><a href="{up}index.html#contact">Contact</a></div>
 <div><b>Apps &amp; legal</b><br><a href="{up}apps/">Our apps &amp; support</a><br><a href="{up}privacy.html">Privacy notice</a><br><a href="mailto:{P['support']}">{P['support']}</a></div>
-<div class="legal">{e(P['name'])} · Registered in England and Wales, company number {P['number']} · Registered office: {e(P['office'])} · ICO registration {P['ico']}</div>
+<div class="legal">{e(P['name'])} · Registered in England and Wales, company number {P['number']} · Registered office: {e(P['office'])} · Phone {P['phone']} · ICO registration {P['ico']}</div>
 </div></footer></body></html>'''
 
 
@@ -98,7 +98,7 @@ home = f'''
 <section id="contact" class="contact"><div class="wrap">
 <span class="eyebrow">Contact</span><h2 style="color:#fff">Talk to us</h2>
 <div class="grid g3" style="margin-top:28px">
-<div class="card"><h3 style="color:#fff">General enquiries</h3><p>Suppliers, partners, press and anything else.</p><a class="mail" href="mailto:{P['general']}">{P['general']}</a></div>
+<div class="card"><h3 style="color:#fff">General enquiries</h3><p>Suppliers, partners, press and anything else.</p><a class="mail" href="mailto:{P['general']}">{P['general']}</a><p style="margin-top:10px">Phone: <a class="mail" href="tel:+44{P['phone'].replace(' ','')[1:]}">{P['phone']}</a></p></div>
 <div class="card"><h3 style="color:#fff">App support</h3><p>Help with any of our apps, privacy questions and account deletion.</p><a class="mail" href="mailto:{P['support']}">{P['support']}</a></div>
 <div class="card"><h3 style="color:#fff">Registered office</h3><p style="color:#fff">{e(P['name'])}<br>{e(P['office']).replace(', ', '<br>')}</p><p>Company number {P['number']}</p></div>
 </div></div></section>'''
