@@ -43,7 +43,7 @@ def page(title, body, desc, depth=0, active=''):
 {body}
 <footer><div class="wrap">
 <div><b style="font-family:Fraunces,Georgia,serif;font-size:20px;letter-spacing:.06em">BVBAGRI FOOD FAMILY</b><p style="margin-top:8px">One family. Many brands. Same promise.<br>Real food. Real people. Real value. Every time.</p></div>
-<div><b>Company</b><br><a href="{up}index.html#brands">Our brands</a><br><a href="{up}index.html#seven24">724 delivery</a><br><a href="{up}index.html#contact">Contact</a></div>
+<div><b>Company</b><br><a href="{up}index.html#brands">Our brands</a><br><a href="{up}index.html#seven24">724 delivery</a><br><a href="{up}ride/">Ride for 724</a><br><a href="{up}index.html#contact">Contact</a></div>
 <div><b>Apps &amp; legal</b><br><a href="{up}apps/">Our apps &amp; support</a><br><a href="{up}privacy.html">Privacy notice</a><br><a href="mailto:{P['support']}">{P['support']}</a></div>
 <div class="legal">{e(P['name'])} · Registered in England and Wales, company number {P['number']} · Registered office: {e(P['office'])} · Phone {P['phone']} · ICO registration {P['ico']}</div>
 </div></footer></body></html>'''
@@ -178,6 +178,19 @@ for a in D['apps']:
     w(f'apps/{a["id"]}/index.html', page(f'{a["name"]} — support', about, a['summary'], 2, 'apps'))
     w(f'apps/{a["id"]}/privacy.html', page(f'{a["name"]} — privacy policy', f'''<div class="page"><div class="wrap">{sub('')}<span class="eyebrow">Privacy policy</span><h1 style="font-size:40px">{e(a['name'])}</h1><p class="muted">Last updated {UPDATED}</p>{PRIVACY[a['privacy']](a)}</div></div>''', f'Privacy policy for the {a["name"]} app.', 2, 'apps'))
     w(f'apps/{a["id"]}/delete-account.html', page(f'{a["name"]} — delete my account', f'''<div class="page"><div class="wrap">{sub('')}<span class="eyebrow">Account deletion</span><h1 style="font-size:40px">Delete my {e(a['name'])} account</h1>{DELETE[a['privacy']](a)}</div></div>''', f'How to delete your {a["name"]} account.', 2, 'apps'))
+
+# Ride for 724: Google had found 724.uk.com/ride (Search Console, 404, Dec 2026); riders sign up in the 724 app
+w('ride/index.html', page('Ride for 724 — self-employed delivery riders in Pitsea', f'''<div class="page"><div class="wrap">
+<span class="eyebrow">Ride for 724</span><h1 style="font-size:44px">Deliver for 724 in Pitsea</h1>
+<p class="lead">724 riders are self-employed. You choose when you ride, and you keep <b>100% of the delivery fee and 100% of any tip</b> on every order you deliver.</p>
+<ul class="lead" style="line-height:1.7">
+<li>Sign up once in the 724 app and set up your payouts with Stripe, our payment provider.</li>
+<li>Once 724 approves you, scan the QR label on a bag at the shop and that delivery is yours.</li>
+<li>Your pay for each delivery is sent to your bank automatically through Stripe, about an hour after you pick it up.</li>
+</ul>
+<p class="lead">Riders collect from our kitchen at 32 Station Rd, Pitsea SS13 3BG.</p>
+<div class="ctas"><a class="btn gold" href="https://order724.co.uk/order/rider.html">Sign up to ride</a><a class="btn line" style="color:var(--olive);border-color:var(--olive)" href="{'mailto:' + P['support']}">Ask a question</a></div>
+</div></div>''', 'Become a self-employed 724 delivery rider in Pitsea: keep 100% of the delivery fee and tips, paid automatically.', 1))
 
 w('404.html', page('Page not found — BVBAGRI', '<div class="page"><div class="wrap"><h1 style="font-size:44px">Page not found</h1><p class="lead">That page does not exist. <a href="/">Go to the home page</a>.</p></div></div>', 'Page not found', 0))
 print('built', len(D['apps']), 'apps')
